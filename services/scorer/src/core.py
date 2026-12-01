@@ -61,9 +61,10 @@ def score(system: str, user: str, allowed_ids: set[str], primary: Complete, prim
             errors.append(f"{primary_name} attempt {attempt}: {e!r}")
     if fallback is None:
         return ScoreResult(None, primary_name, 2, False, errors, usage)
-    try:
-        text, usage = fallback(system, user)
-        return ScoreResult(validate(text, allowed_ids), fallback_name, 3, True, errors, usage)
-    except Exception as e:  # noqa: BLE001
-        errors.append(f"{fallback_name}: {e!r}")
-        return ScoreResult(None, fallback_name, 3, True, errors, usage)
+    for attempt in (3, 4):  # hosted fallback: try once, retry once
+        try:
+            text, usage = fallback(system, user)
+            return ScoreResult(validate(text, allowed_ids), fallback_name, attempt, True, errors, usage)
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{fallback_name} attempt {attempt}: {e!r}")
+    return ScoreResult(None, fallback_name, 4, True, errors, usage)

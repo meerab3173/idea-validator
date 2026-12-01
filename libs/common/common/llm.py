@@ -47,7 +47,7 @@ class LLM:
             self._tape = json.loads(self.cassette.read_text())
 
     def complete(self, system: str, user: str, temperature: float = 0.0,
-                 max_tokens: int = 600, json_mode: bool = True) -> LLMResponse:
+                 max_tokens: int = int(os.environ.get('LLM_MAX_TOKENS', '1500')), json_mode: bool = True) -> LLMResponse:
         k = _key(system, user)
         if self.mode == "replay":
             if k not in self._tape:
@@ -61,14 +61,16 @@ class LLM:
                              {"role": "user", "content": user}]}
         if json_mode:
             body["response_format"] = {"type": "json_object"}
+        if os.environ.get("LLM_REASONING_EFFORT"):  # OpenRouter: low | medium | high
+            body["reasoning"] = {"effort": os.environ["LLM_REASONING_EFFORT"]}
         r = httpx.post(f"{self.base_url}/chat/completions", json=body, timeout=60,
-                       headers={"Authorization": f"Bearer {self.api_key}"})
+                       headers={"Authorization": f"Bearer {self.api_key}"} if self.api_key else {})
         r.raise_for_status()
         data = r.json()
         usage = data.get("usage", {})
         ti, to = usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)
         cost = ti / 1000 * PRICE_PER_1K["in"] + to / 1000 * PRICE_PER_1K["out"]
-        text = data["choices"][0]["message"]["content"]
+        text = data["choices"][0]["message"].get("content") or ""  # reasoning models may return null
         if self.mode == "record":
             self._tape[k] = {"text": text, "tokens_in": ti, "tokens_out": to}
             self.cassette.parent.mkdir(parents=True, exist_ok=True)

@@ -13,6 +13,7 @@ COPY --from=build /install /usr/local
 COPY libs/common/common ./common
 COPY rubrics /rubrics
 COPY services/agentops/src ./src
+RUN mkdir -p /data/traces /data/eval-results && chown -R 10001 /data
 USER 10001
 EXPOSE 8000
 CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]

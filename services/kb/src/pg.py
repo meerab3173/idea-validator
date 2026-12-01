@@ -18,6 +18,7 @@ DSN = os.environ.get("KB_DATABASE_URL", os.environ.get("DATABASE_URL", ""))
 
 def connect():
     conn = psycopg.connect(DSN, autocommit=True)
+    conn.execute("CREATE EXTENSION IF NOT EXISTS vector")  # must exist before register_vector
     register_vector(conn)
     return conn
 

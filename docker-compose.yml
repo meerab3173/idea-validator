@@ -11,14 +11,21 @@ x-py: &py
     PROFILE_URL: http://profile:8000
     SCOUTS_URL: http://scouts:8000
     TRACE_DIR: /data/traces
-  depends_on: [postgres, redis]
+    RAW_DIR: /tmp/raw
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_started }
 
 services:
   postgres:
     image: pgvector/pgvector:pg16
     environment: { POSTGRES_USER: app, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}", POSTGRES_DB: ideas }
     volumes: [pgdata:/var/lib/postgresql/data]
-    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d ideas"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
   redis:
     image: redis:7.4-alpine
   gateway:
@@ -32,7 +39,7 @@ services:
   profile:      { <<: *py, build: { context: ., dockerfile: services/profile/Dockerfile } }
   orchestrator: { <<: *py, build: { context: ., dockerfile: services/orchestrator/Dockerfile } }
   scouts:       { <<: *py, build: { context: ., dockerfile: services/scouts/Dockerfile } }
-  tools:        { <<: *py, build: { context: ., dockerfile: services/tools/Dockerfile } }
+  tools:        { <<: *py, build: { context: ., dockerfile: services/tools/Dockerfile }, dns: [8.8.8.8, 1.1.1.1] }
   kb:           { <<: *py, build: { context: ., dockerfile: services/kb/Dockerfile } }
   analyst:      { <<: *py, build: { context: ., dockerfile: services/analyst/Dockerfile } }
   ideation:     { <<: *py, build: { context: ., dockerfile: services/ideation/Dockerfile } }
