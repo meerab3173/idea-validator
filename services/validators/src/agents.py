@@ -34,6 +34,7 @@ def feasibility_agent(idea, profile, search: Search, score: Score):
     ev = search(f"{idea} open source implementation", {"source": ["github"]})
     f = feasibility_features(idea, profile)
     lf = learning_features(idea, profile)
+    ev = ev + student_evidence(profile, f, lf)
     return {"scores": [score("feasibility", idea, ev, profile, f),
                        score("learning", idea, ev, profile, lf)], "evidence": ev, "features": {**f, **lf}}
 
@@ -66,18 +67,36 @@ def run_all(idea: str, profile: dict, search: Search, score: Score, niche_slope:
     evidence = list({e["evidence_id"]: e for r in results.values() for e in r["evidence"]}.values())
     feats = {k: r["features"] for k, r in results.items()}
     d = feats.get("demand", {})
+    real = [e for e in evidence if e["source"] not in ("profile", "computed")]
     gates = GateInputs(
-        n_sources=len({e["card_id"] for e in evidence}),
-        n_platforms=len({e["source"] for e in evidence}),
+        n_sources=len({e["card_id"] for e in real}),
+        n_platforms=len({e["source"] for e in real}),
         estimated_hours=feats.get("feasibility", {}).get("estimated_hours", 0),
         blockers=feats.get("risk", {}).get("blockers", []),
         duplicate_of=feats.get("competition", {}).get("duplicate_of"),
     )
     # Evidence gate counts only sources that the scorers actually cited.
     cited = {i for s in scores for i in s.get("evidence_ids", [])}
-    cited_ev = [e for e in evidence if e["evidence_id"] in cited]
+    cited_ev = [e for e in real if e["evidence_id"] in cited]
     if cited_ev:
         gates.n_sources = len({e["card_id"] for e in cited_ev})
         gates.n_platforms = len({e["source"] for e in cited_ev})
     return {"scores": scores, "evidence": evidence, "features": feats, "gates": gates.model_dump(),
             "errors": errors, "demand": d}
+
+
+def student_evidence(profile: dict, f: dict, lf: dict) -> list[dict]:
+    """Citable facts about the student and the computed effort estimate, so the
+    feasibility and learning scorers have evidence to cite. Not counted by gates."""
+    return [
+        {"evidence_id": "profile#c0", "card_id": "profile", "source": "profile", "url": "",
+         "quote": (f"Student: skills {profile.get('skills')}, {profile.get('hours_per_week')} h/week x "
+                   f"{profile.get('weeks_available')} weeks x team {profile.get('team_size')} = "
+                   f"{f['available_hours']} h available; compute {profile.get('compute')}; "
+                   f"goal {profile.get('goal')}; interests {profile.get('interests')}")},
+        {"evidence_id": "features#c0", "card_id": "features", "source": "computed", "url": "",
+         "quote": (f"Computed effort estimate {f['estimated_hours']} h from {f['components']}; "
+                   f"hours ratio {f['hours_ratio']}; skills needed {f['skills_needed']} "
+                   f"(overlap {f['skill_overlap']}); new skills {lf['new_skills']}; "
+                   f"compute need {f['compute_need']}")},
+    ]

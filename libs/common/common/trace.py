@@ -8,7 +8,7 @@ import json
 import sys
 import time
 from contextlib import contextmanager
-from typing import Iterator, Optional
+from typing import Iterator, Literal, Optional
 
 from .config import SERVICE_URLS
 from .schemas import TraceRecord
@@ -29,7 +29,7 @@ def emit(rec: TraceRecord, post: bool = True) -> None:
 
 
 @contextmanager
-def span(run_id: str, agent: str, kind: str, tool: Optional[str] = None,
+def span(run_id: str, agent: str, kind: Literal["tool_call", "llm_call", "decision"], tool: Optional[str] = None,
          input: str = "", parent: Optional[int] = None, model: Optional[str] = None,
          post: bool = True) -> Iterator[dict]:
     """with span(run, "competition_scorer", "tool_call", tool="search_kb") as s:

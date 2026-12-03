@@ -8,7 +8,7 @@ sensitivity -> what-would-make-GO, plus the challenge penalty.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional
+from typing import Literal, Optional
 
 from common.schemas import (
     DIMENSIONS,
@@ -233,7 +233,8 @@ def what_would_make_go(
                                   from_score=v, to_score=target, new_score=r.score,
                                   new_verdict="GO", stable=stable))
                 break
-    out.sort(key=lambda w: (round(w.to_score - w.from_score, 2), not w.stable, -weights[w.dimension]))
+    out.sort(key=lambda w: (round((w.to_score or 0.0) - (w.from_score or 0.0), 2), not w.stable,
+                            -weights.get(w.dimension or "", 0.0)))
     return out
 
 
@@ -285,7 +286,7 @@ def evaluate(
     dec = decide(scores, conf, gates_in, profile, weights, cfg)
 
     sens, wm = {"runs": 0, "flipped": 0, "flips": []}, []
-    stability = "STABLE"
+    stability: Literal["STABLE", "BORDERLINE"] = "STABLE"
     if dec.verdict != Verdict.INSUFFICIENT_EVIDENCE and dec.score is not None:
         sens = sensitivity(scores, ordered, conf, gates_in, profile, weights, cfg, dec.verdict)
         stability = "BORDERLINE" if sens["flipped"] else "STABLE"

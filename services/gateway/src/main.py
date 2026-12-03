@@ -3,7 +3,6 @@ validation, then forwards to internal services. The browser never calls
 models, scouts or internal services directly."""
 from __future__ import annotations
 
-import os
 
 import httpx
 from fastapi import Depends, HTTPException, Request

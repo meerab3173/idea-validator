@@ -3,7 +3,6 @@ Verdict Engine is used so the whole Validate flow is exercised offline."""
 import sys
 from pathlib import Path
 
-import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[3]

@@ -43,7 +43,7 @@ def primary(system: str, user: str):
 
 
 def fallback(system: str, user: str):
-    r = hosted.complete(system, user, max_tokens=300)
+    r = hosted.complete(system, user, max_tokens=int(os.environ.get('SCORER_MAX_TOKENS', '1500')))
     return r.text, {"prompt_tokens": r.tokens_in, "completion_tokens": r.tokens_out, "cost": r.cost_usd}
 
 
