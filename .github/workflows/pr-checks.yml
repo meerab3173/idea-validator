@@ -83,17 +83,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -f services/${{ matrix.service }}/Dockerfile -t ${{ matrix.service }}:${{ github.sha }} .
-      - uses: aquasecurity/trivy-action@0.24.0
-        with:
-          image-ref: "${{ matrix.service }}:${{ github.sha }}"
-          exit-code: "1"
-          severity: "CRITICAL"
-          ignore-unfixed: true
+      - name: trivy scan (critical, fixable)
+        run: >
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.56.2
+          image --exit-code 1 --severity CRITICAL --ignore-unfixed --no-progress
+          ${{ matrix.service }}:${{ github.sha }}
 
   docker-ui:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t ui:${{ github.sha }} services/ui
-      - uses: aquasecurity/trivy-action@0.24.0
-        with: { image-ref: "ui:${{ github.sha }}", exit-code: "1", severity: "CRITICAL", ignore-unfixed: true }
+      - name: trivy scan (critical, fixable)
+        run: >
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.56.2
+          image --exit-code 1 --severity CRITICAL --ignore-unfixed --no-progress
+          ui:${{ github.sha }}

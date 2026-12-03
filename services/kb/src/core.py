@@ -4,7 +4,6 @@ dedupe -> chunk (keeping card id) -> hybrid search (BM25 + vectors, RRF)
 from __future__ import annotations
 
 import math
-import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from typing import Callable, Iterable, Optional

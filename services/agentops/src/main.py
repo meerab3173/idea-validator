@@ -15,7 +15,7 @@ from pathlib import Path
 
 import httpx
 from fastapi import HTTPException
-from fastapi.responses import HTMLResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse
 
 from common.app import create_app
 from common.config import SERVICE_URLS

@@ -11,7 +11,6 @@ import asyncio
 import json
 import threading
 import uuid
-from typing import Optional
 
 import httpx
 import yaml

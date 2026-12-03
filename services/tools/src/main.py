@@ -2,7 +2,6 @@
 the internet (k8s/networkpolicy.yaml)."""
 from __future__ import annotations
 
-import json
 import os
 import time
 

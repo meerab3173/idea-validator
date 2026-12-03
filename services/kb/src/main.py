@@ -2,10 +2,8 @@
 from __future__ import annotations
 
 import json
-import os
 from typing import Optional
 
-from fastapi import HTTPException
 from pydantic import BaseModel
 
 from common.app import create_app

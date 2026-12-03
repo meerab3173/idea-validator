@@ -1,7 +1,6 @@
 """M11 HTTP API: POST /verdict, /whatif, /challenge. No LLM in this service."""
 from __future__ import annotations
 
-from typing import Optional
 
 import yaml
 from pydantic import BaseModel
