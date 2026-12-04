@@ -2,6 +2,9 @@
 step of the ingestion CronJob). GET /niches, GET /gaps."""
 from __future__ import annotations
 
+import os
+import random
+
 import httpx
 
 from common.app import create_app
@@ -21,7 +24,11 @@ def _embed_and_tok():
 
 @app.post("/analyse")
 def run_analysis(k: int = 12):
-    cards = httpx.get(f"{SERVICE_URLS['kb']}/cards", timeout=120).json()
+    cards = httpx.get(f"{SERVICE_URLS['kb']}/cards", timeout=300).json()
+    # Memory-bounded: niches/trends from a fixed random sample (documented in the report)
+    max_cards = int(os.environ.get('ANALYST_MAX_CARDS', '4000'))
+    if len(cards) > max_cards:
+        cards = random.Random(42).sample(cards, max_cards)
     embed, tok = _embed_and_tok()
     STATE.update(analyse(cards, embed, tok, k=k))
     metrics.inc("analyses_total")

@@ -34,8 +34,13 @@ def save_and_ingest(result: dict, ingest: bool = True) -> Path:
         for c in result["cards"]:
             f.write(json.dumps(c) + "\n")
     if ingest and result["cards"]:
-        httpx.post(f"{SERVICE_URLS['kb']}/ingest", json={"source": result["source"],
-                                                         "cards": result["cards"]}, timeout=600)
+        cards = result["cards"]
+        for i in range(0, len(cards), 50):  # small batches: kb embeds on CPU
+            try:
+                httpx.post(f"{SERVICE_URLS['kb']}/ingest", json={"source": result["source"],
+                           "cards": cards[i:i + 50]}, timeout=900)
+            except httpx.HTTPError as e:
+                print(f"ingest batch {i // 50} failed: {e!r}", flush=True)
     return out
 
 
