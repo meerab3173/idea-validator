@@ -3,7 +3,11 @@
 FROM python:3.12.6-slim AS build
 WORKDIR /app
 COPY services/analyst/requirements.txt .
-RUN pip install --no-cache-dir --timeout 120 --retries 10 --prefix=/install -r requirements.txt
+RUN pip install --no-cache-dir --upgrade "pip>=25.2"
+# torch is the biggest download: own layer, so later failures never re-download it
+RUN pip install --no-cache-dir --timeout 300 --retries 20 --resume-retries 20 --prefix=/install --extra-index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu
+ENV PYTHONPATH=/install/lib/python3.12/site-packages
+RUN pip install --no-cache-dir --timeout 300 --retries 20 --resume-retries 20 --prefix=/install -r requirements.txt
 
 FROM python:3.12.6-slim
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* && useradd -m -u 10001 app

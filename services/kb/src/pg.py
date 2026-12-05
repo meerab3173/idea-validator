@@ -40,6 +40,7 @@ class KBRepo:
         keys = {r[0] for r in self.conn.execute("SELECT content_key FROM cards WHERE content_key <> ''")}
         new, dropped = dedupe(cards, urls, keys)
         today = date.today().isoformat()
+        all_chs: list[dict] = []
         for c in new:
             self.conn.execute(
                 """INSERT INTO cards (id,name,one_liner,problem,customer,niche,niche_tags,stage,
@@ -52,14 +53,15 @@ class KBRepo:
             self.conn.execute(
                 "INSERT INTO card_sources VALUES (%s,%s,%s,%s) ON CONFLICT DO NOTHING",
                 (c["id"], c["source"], c["url"], c.get("fetched_at") or today))
-            chs = chunk(c)
-            vecs = self.embed([ch["text"] for ch in chs])
+            all_chs.extend(chunk(c))
+        if all_chs:  # one batched embedding call instead of one per card
+            vecs = self.embed([ch["text"] for ch in all_chs])
             with self.conn.cursor() as cur:
                 cur.executemany(
                     """INSERT INTO chunks (chunk_id,card_id,text,source,niche,published_at,embedding)
                        VALUES (%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING""",
                     [(ch["chunk_id"], ch["card_id"], ch["text"], ch["source"], ch["niche"],
-                      ch["published_at"], v) for ch, v in zip(chs, vecs)])
+                      ch["published_at"], v) for ch, v in zip(all_chs, vecs)])
         run_id = f"ing_{uuid.uuid4().hex[:8]}"
         self.conn.execute("INSERT INTO ingestion_runs (run_id,source,added,dropped) VALUES (%s,%s,%s,%s)",
                           (run_id, source, len(new), dropped))

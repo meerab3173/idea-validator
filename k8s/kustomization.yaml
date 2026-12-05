@@ -23,7 +23,7 @@ resources:
   - 30-verdict.yaml
   - 30-critic.yaml
   - 30-agentops.yaml
-  - 31-model-server.yaml
+#  - 31-model-server.yaml
   - 40-gateway-hpa.yaml
   - 41-ingress.yaml
   - 50-cronjobs.yaml
