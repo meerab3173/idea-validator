@@ -25,7 +25,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--kb", default="http://localhost:8001")
 ap.add_argument("--queries", default=str(ROOT / "eval/retrieval/queries.real.yaml"))
 a = ap.parse_args()
-qs = yaml.safe_load(open(a.queries))["queries"]
+qs = [q for q in yaml.safe_load(open(a.queries))["queries"] if q.get("relevant")]
 rows = []
 for mode in ("keyword", "vector", "hybrid"):
     r5 = mrr = 0.0

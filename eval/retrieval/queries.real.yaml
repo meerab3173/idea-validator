@@ -1,4 +1,163 @@
-# Write 20+ queries against YOUR ingested cards. `relevant` = card ids you judged relevant by hand.
+note: Relevance judged by hand on a pool of the top-5 keyword, vector and hybrid results per query.
 queries:
-  - q: "slow export of large spreadsheets"
-    relevant: []   # fill in card ids, e.g. card_3fa91c0d2e
+- q: exam timetable and schedule clashes for students
+  relevant:
+  - card_544ceaf523
+  - card_55eff4836d
+  - card_d9f15c2abc
+  - card_6cbaffb75e
+  - card_19cbd50790
+  judged: 9
+- q: flashcards and spaced repetition from lecture notes
+  relevant:
+  - card_805e46a066
+  - card_cdcad09b54
+  - card_8d9ce10e76
+  - card_fbf651ae66
+  - card_676b669203
+  judged: 7
+- q: self-hosted log viewer to search production logs
+  relevant:
+  - card_a61dcb1068
+  - card_8d9735f4fa
+  - card_64c74abb3d
+  judged: 8
+- q: explain why a CI build failed
+  relevant:
+  - card_8608dd7cbe
+  - card_05187e3541
+  - card_7e111594e1
+  - card_0475720bb7
+  - card_2d38ee9d29
+  - card_d309d65606
+  - card_edc19e4079
+  - card_a62847c374
+  judged: 8
+- q: invoicing and tax for freelancers
+  relevant: []
+  judged: 8
+- q: staff shift scheduling and attendance
+  relevant:
+  - card_3671120750
+  - card_c4f761af85
+  - card_6cbaffb75e
+  - card_a01bd22e10
+  - card_82adf0b40f
+  - card_dc3ff80d07
+  - card_b818ab0a96
+  - card_86b6bcb158
+  judged: 8
+- q: CRM to track sponsors or customer contacts
+  relevant:
+  - card_004f20eb06
+  - card_e647a01a45
+  - card_d94a2210d2
+  - card_ca2bb707a8
+  - card_fc0c6f056b
+  - card_6d796a269a
+  - card_20a3bd1e59
+  judged: 13
+- q: study planner for university students
+  relevant:
+  - card_dc0d5fd0d7
+  - card_fbf651ae66
+  - card_47578bfb6f
+  - card_30ce75a4b9
+  - card_917a4fbb52
+  - card_6a9c0e0060
+  judged: 8
+- q: personal budget and expense tracker
+  relevant:
+  - card_299b3cd492
+  - card_c2975b00a0
+  - card_378fd57325
+  - card_720b4c94cb
+  judged: 8
+- q: second-hand marketplace for students
+  relevant:
+  - card_69950998d9
+  - card_f6644b90f3
+  - card_68e9e487ea
+  - card_ef3d883553
+  - card_9ed39af0c9
+  - card_01a5d6f8c9
+  - card_203d33251a
+  - card_40dca3086f
+  judged: 8
+- q: discord bot for community management
+  relevant: []
+  judged: 8
+- q: compare cloud hosting costs
+  relevant:
+  - card_1d89f8ce65
+  - card_c1a6b79ad2
+  - card_dc22f57131
+  - card_734dedc298
+  - card_f2b3bddadc
+  - card_ed2ba1747c
+  - card_024ef75fb5
+  - card_e6b53811a2
+  - card_abce6d6990
+  - card_54b1f09992
+  judged: 11
+- q: turn a GitHub repository into a portfolio page
+  relevant:
+  - card_344c057f7a
+  - card_f39ad24a3d
+  - card_585fa12b58
+  - card_ca5ab15286
+  judged: 8
+- q: chatbot that answers questions from documents with citations
+  relevant:
+  - card_dd75167363
+  - card_f1aa94f1f2
+  - card_f5a6fe456a
+  - card_ff8a61c605
+  - card_7feac72255
+  judged: 9
+- q: mock interview practice with AI feedback
+  relevant:
+  - card_97590e9d98
+  - card_6d2a3c822b
+  - card_474eb3776c
+  - card_9b88cdd807
+  judged: 7
+- q: carpooling and ride sharing
+  relevant:
+  - card_46ddae0cb2
+  - card_8e45dcd80e
+  - card_8712f41fc6
+  - card_dee2d3b06e
+  judged: 7
+- q: telemedicine video consultations with doctors
+  relevant:
+  - card_6b34e75b1d
+  - card_9f4cd86ecc
+  - card_0bacf82aac
+  - card_ebbeaf1f91
+  judged: 8
+- q: sales and inventory analytics for small online stores
+  relevant:
+  - card_355e69b377
+  - card_24e84e66ca
+  - card_6f0221cd0f
+  - card_497ea85cd3
+  judged: 9
+- q: developer productivity dashboard from GitHub activity
+  relevant:
+  - card_bc63a6522a
+  - card_585fa12b58
+  - card_cfc1f01b09
+  - card_41410a713a
+  - card_0e08717034
+  judged: 9
+- q: food delivery logistics for restaurants
+  relevant:
+  - card_b92aad8534
+  - card_53dfde4952
+  - card_02ebd16b22
+  - card_b126a55c12
+  - card_5d7908162d
+  - card_91b86a5323
+  - card_e6dca4d3b1
+  judged: 9
