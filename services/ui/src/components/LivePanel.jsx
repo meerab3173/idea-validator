@@ -6,7 +6,7 @@ export default function LivePanel({ events }) {
   return (
     <section className="card live" aria-label="live progress">
       <div className="live-head">
-        <b>Now:</b> <span data-testid="current">{last.agent || last.to || last.type}</span>
+        <span className="pulse" aria-hidden="true" /> <b>Now:</b> <span data-testid="current">{last.agent || last.to || last.type}</span>
         {spend && <span className="spend" data-testid="spend">spent ${spend.spend.toFixed(4)}</span>}
       </div>
       <ol className="events">

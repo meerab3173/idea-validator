@@ -4,14 +4,18 @@ const LABELS = {
   demand_pain: "Demand and pain", competition: "Competition", differentiation: "Differentiation",
   feasibility: "Feasibility for you", risk: "Risk", learning: "Learning and portfolio value",
 };
-const COLORS = { GO: "#1a7f37", PIVOT: "#9a6700", "NO-GO": "#cf222e", INSUFFICIENT_EVIDENCE: "#57606a" };
+const COLORS = {
+  GO: "linear-gradient(120deg, #34d399, #059669)", PIVOT: "linear-gradient(120deg, #fbbf24, #f97316)",
+  "NO-GO": "linear-gradient(120deg, #fb7185, #e11d48)", INSUFFICIENT_EVIDENCE: "linear-gradient(120deg, #818cf8, #4f46e5)",
+};
+const level = (x) => (x >= 3.5 ? "high" : x >= 2 ? "mid" : "low");
 
 export default function VerdictCard({ card, onChallenge, onWhatIf, busy }) {
   if (!card) return null;
   const ev = Object.fromEntries((card.evidence || []).map((e) => [e.evidence_id, e]));
   const insufficient = card.verdict === "INSUFFICIENT_EVIDENCE";
   return (
-    <section className="card" aria-label="verdict card">
+    <section className={`card verdict-card v-${card.verdict}`} aria-label="verdict card">
       <header className="verdict-head">
         <span className="badge" style={{ background: COLORS[card.verdict] }} data-testid="verdict">
           {card.verdict.replace("_", " ")}
@@ -50,7 +54,10 @@ export default function VerdictCard({ card, onChallenge, onWhatIf, busy }) {
               {(card.scores || []).map((s) => (
                 <tr key={s.dimension} data-testid={`row-${s.dimension}`}>
                   <td title={s.reason}>{LABELS[s.dimension] || s.dimension}</td>
-                  <td>{s.score.toFixed(1)}</td>
+                  <td>
+                    {s.score.toFixed(1)}
+                    <div className={`bar ${level(s.score)}`}><span style={{ width: `${Math.min(100, (s.score / 5) * 100)}%` }} /></div>
+                  </td>
                   <td>{card.weights ? card.weights[s.dimension] : ""}</td>
                   <td>{Math.round(s.confidence * 100)}%</td>
                   <td>
