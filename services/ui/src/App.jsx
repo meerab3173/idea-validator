@@ -79,6 +79,18 @@ export default function App() {
 
   return (
     <main>
+      <header className="app-header">
+        <div className="brand">
+          <div className="logo" aria-hidden="true">💡</div>
+          <div>
+            <h1>Idea Validator</h1>
+            <p>Find, test and decide on project ideas with real evidence.</p>
+          </div>
+        </div>
+        <div className="header-pills" aria-hidden="true">
+          <span className="pill">6 dimensions</span><span className="pill">Evidence-cited</span><span className="pill">Deterministic verdict</span>
+        </div>
+      </header>
       <nav>
         {["validate", "discover", "profile", "history"].map((t) => (
           <button key={t} className={tab === t ? "active" : "secondary"} onClick={() => setTab(t)}>{t}</button>
@@ -91,7 +103,8 @@ export default function App() {
 
       {tab === "validate" && (
         <section className="card">
-          <h3>Validate your idea</h3>
+          <h3>✨ Validate your idea</h3>
+          <p className="empty-hint">Describe what it does and who it is for. Agents gather evidence, score six dimensions and the engine decides.</p>
           <textarea rows="4" placeholder="Describe the idea: what it does and who it is for"
             value={idea} onChange={(e) => setIdea(e.target.value)} />
           <button disabled={busy || idea.length < 10} onClick={() => start("/validate", { idea })}>Get verdict</button>
@@ -99,7 +112,8 @@ export default function App() {
       )}
       {tab === "discover" && (
         <section className="card">
-          <h3>Discover ideas</h3>
+          <h3>🔭 Discover ideas</h3>
+          <p className="empty-hint">Get ranked ideas from real complaints and trends, checked by a skeptic agent.</p>
           <input placeholder="Niche (optional), e.g. education" value={niche} onChange={(e) => setNiche(e.target.value)} />
           <button disabled={busy} onClick={() => start("/discover", { niche, n_ideas: 5 })}>Find ideas for me</button>
         </section>
@@ -111,8 +125,8 @@ export default function App() {
 
       {ideas && (
         <section className="card">
-          <h3>Ranked ideas</h3>
-          <ol>{ideas.ideas.map((i) => (
+          <h3>🏆 Ranked ideas</h3>
+          <ol className="ranked">{ideas.ideas.map((i) => (
             <li key={i.idea_id}><b>{i.verdict}</b> {i.score != null && `(${i.score})`} — {i.idea}
               <div><small>{i.reason}</small> <button className="link" onClick={() => setCard(i.card)}>open card</button></div></li>
           ))}</ol>
@@ -130,6 +144,7 @@ export default function App() {
           ))}</ul>
         </section>
       )}
+      <p className="footer">CS4032 · Idea Generator with Go / No-Go</p>
     </main>
   );
 }

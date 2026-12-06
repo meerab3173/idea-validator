@@ -11,7 +11,13 @@ export function Login({ onLogin }) {
   };
   return (
     <section className="card narrow">
+      <div className="logo" aria-hidden="true" style={{ background: "linear-gradient(135deg, #22d3ee, #8b5cf6, #e879f9)", color: "#fff", marginBottom: 14 }}>💡</div>
       <h2>Idea Validator</h2>
+      <p className="login-sub">Evidence-backed Go / No-Go verdicts for student project ideas.</p>
+      <div className="login-badges" aria-hidden="true">
+        <span style={{ background: "#34d399" }}>GO</span><span style={{ background: "#fbbf24" }}>PIVOT</span>
+        <span style={{ background: "#fb7185" }}>NO-GO</span><span style={{ background: "#818cf8" }}>NEEDS EVIDENCE</span>
+      </div>
       <label>Email<input type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></label>
       <label>Password<input type="password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /></label>
       {err && <p className="error">{err}</p>}
