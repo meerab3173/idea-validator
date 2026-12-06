@@ -11,7 +11,7 @@ spec:
   ingressClassName: nginx
   rules:
   - host: ideas.local
-    http:
+    http: &id001
       paths:
       - path: /api(/|$)(.*)
         pathType: ImplementationSpecific
@@ -27,3 +27,5 @@ spec:
             name: ui
             port:
               number: 80
+  - host: ideas.localhost
+    http: *id001
