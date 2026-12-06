@@ -1,0 +1,65 @@
+// Local delivery pipeline for the minikube demo (Jenkins runs in Docker next to minikube).
+// Checkout -> unit tests -> build -> load into the cluster -> rolling deploy -> smoke test.
+// If anything fails AFTER the deploy started, the post block rolls the Deployment back automatically.
+// Tick SIMULATE_BAD_RELEASE to ship an image that crashes on start and watch the rollback.
+pipeline {
+  agent any
+  parameters {
+    booleanParam(name: 'SIMULATE_BAD_RELEASE', defaultValue: false,
+                 description: 'Deploy an image that exits on start, to demonstrate automatic rollback')
+  }
+  environment {
+    NS   = 'idea-validator'
+    NODE = 'ideas'                                   // the minikube node container (profile name)
+    IMG  = "idea-validator/verdict:jenkins-${env.BUILD_NUMBER}"
+  }
+  options { timestamps(); disableConcurrentBuilds() }
+  stages {
+    stage('Checkout') { steps { checkout scm } }
+
+    stage('Unit tests: Verdict Engine') {
+      steps { sh 'cd services/verdict && python -m pytest -q' }
+    }
+
+    stage('Build image') {
+      steps {
+        sh 'docker build -f services/verdict/Dockerfile -t $IMG .'
+        script {
+          if (params.SIMULATE_BAD_RELEASE) {
+            sh 'docker build --build-arg BASE=$IMG -t $IMG -f ci/jenkins/bad-release.Dockerfile ci/jenkins'
+          }
+        }
+      }
+    }
+
+    stage('Load image into cluster') {
+      steps { sh 'docker save $IMG | docker exec -i $NODE docker load' }
+    }
+
+    stage('Rolling deploy') {
+      steps {
+        script { env.DEPLOYED = 'true' }
+        sh 'kubectl -n $NS rollout history deploy/verdict | tail -3'
+        sh 'kubectl -n $NS set image deploy/verdict verdict=$IMG'
+        sh 'kubectl -n $NS rollout status deploy/verdict --timeout=90s'
+      }
+    }
+
+    stage('Smoke test') {
+      steps { sh 'kubectl -n $NS exec -i deploy/orchestrator -- python - < scripts/smoke_verdict.py' }
+    }
+  }
+  post {
+    failure {
+      script {
+        if (env.DEPLOYED == 'true') {
+          echo 'Deploy or smoke test failed: rolling back the verdict Deployment'
+          sh 'kubectl -n $NS rollout undo deploy/verdict'
+          sh 'kubectl -n $NS rollout status deploy/verdict --timeout=120s'
+          sh 'kubectl -n $NS exec -i deploy/orchestrator -- python - < scripts/smoke_verdict.py'
+        }
+      }
+    }
+    success { echo "Deployed ${env.IMG}: smoke test passed" }
+  }
+}
