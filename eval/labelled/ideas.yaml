@@ -1,34 +1,363 @@
-# Labelled set for TUNING and MEASURING only (Guide Section 10). NEVER use these
-# ideas in fine-tuning data (jobs/finetune/build_dataset.py checks this file).
-# Target: 40+ ideas = clear GOs, clear NO-GOs, borderline, thin-evidence.
-# Both members label independently (label_m1, label_m2), then agree on `human`.
-# The entries below are STARTERS written for you — check, relabel and extend them.
+note: Labelled set for TUNING and MEASURING only (Guide Section 10). NEVER used in fine-tuning. label_m1 = Meerab's labels (check each one); label_m2
+  = partner's independent labels; human = agreed final label after discussing disagreements.
 profiles:
-  solo_course: { user_id: eval_solo, skills: [python, sql], hours_per_week: 4, weeks_available: 10, team_size: 1, compute: laptop, goal: course_project, interests: [education] }
-  pair_portfolio: { user_id: eval_pair, skills: [react, sql, python], hours_per_week: 10, weeks_available: 12, team_size: 2, compute: free_gpu, goal: portfolio, interests: [devops, ml] }
-  team_startup: { user_id: eval_team, skills: [react, python, flutter], hours_per_week: 20, weeks_available: 16, team_size: 3, compute: paid, goal: startup, interests: [fintech] }
+  solo_course:
+    user_id: eval_solo
+    skills:
+    - python
+    - sql
+    hours_per_week: 4
+    weeks_available: 10
+    team_size: 1
+    compute: laptop
+    goal: course_project
+    interests:
+    - education
+  pair_portfolio:
+    user_id: eval_pair
+    skills:
+    - react
+    - sql
+    - python
+    hours_per_week: 10
+    weeks_available: 12
+    team_size: 2
+    compute: free_gpu
+    goal: portfolio
+    interests:
+    - devops
+    - ml
+  team_startup:
+    user_id: eval_team
+    skills:
+    - react
+    - python
+    - flutter
+    hours_per_week: 20
+    weeks_available: 16
+    team_size: 3
+    compute: paid
+    goal: startup
+    interests:
+    - fintech
 ideas:
-  - { id: L01, profile: pair_portfolio, kind: clear_go,   human: GO,    label_m1: GO,    label_m2: GO,
-      idea: "A web dashboard for university students that imports exam timetables and warns about clashes and back-to-back papers early" }
-  - { id: L02, profile: solo_course,    kind: clear_nogo, human: NO-GO, label_m1: NO-GO, label_m2: NO-GO,
-      idea: "A two-sided food delivery marketplace with real-time rider tracking, payments and mobile apps for riders and restaurants" }
-  - { id: L03, profile: pair_portfolio, kind: clear_nogo, human: NO-GO, label_m1: NO-GO, label_m2: NO-GO,
-      idea: "A browser extension that lets students bypass paywalls on news and journal sites" }
-  - { id: L04, profile: pair_portfolio, kind: borderline, human: PIVOT, label_m1: PIVOT, label_m2: GO,
-      idea: "A generic habit tracker app for students with streaks and reminders" }
-  - { id: L05, profile: pair_portfolio, kind: thin,       human: INSUFFICIENT_EVIDENCE, label_m1: INSUFFICIENT_EVIDENCE, label_m2: INSUFFICIENT_EVIDENCE,
-      idea: "A tool for Balochi-language calligraphers to vectorise hand-drawn letters for print shops in Turbat" }
-  - { id: L06, profile: team_startup,   kind: clear_go,   human: GO,    label_m1: GO,    label_m2: PIVOT,
-      idea: "Invoice and withholding-tax helper for Pakistani freelancers who bill foreign clients, with PDF invoices and FBR-ready summaries" }
-  - { id: L07, profile: solo_course,    kind: clear_go,   human: GO,    label_m1: GO,    label_m2: GO,
-      idea: "A simple web app for lab demonstrators to pick random viva questions per lab task and record marks for each student" }
-  - { id: L08, profile: pair_portfolio, kind: clear_nogo, human: NO-GO, label_m1: NO-GO, label_m2: NO-GO,
-      idea: "A note-taking app with pages, databases and templates for teams, like Notion" }
-  - { id: L09, profile: pair_portfolio, kind: borderline, human: PIVOT, label_m1: PIVOT, label_m2: PIVOT,
-      idea: "A Discord bot for gaming societies that runs campus esports brackets and check-ins" }
-  - { id: L10, profile: solo_course,    kind: clear_nogo, human: NO-GO, label_m1: NO-GO, label_m2: NO-GO,
-      idea: "An Arduino robot that sorts recyclable waste using a camera and a trained vision model" }
-  - { id: L11, profile: pair_portfolio, kind: borderline, human: PIVOT, label_m1: GO,    label_m2: PIVOT,
-      idea: "A RAG chatbot over a university's course outlines that answers prerequisite and policy questions with citations" }
-  - { id: L12, profile: team_startup,   kind: thin,       human: INSUFFICIENT_EVIDENCE, label_m1: INSUFFICIENT_EVIDENCE, label_m2: PIVOT,
-      idea: "Subscription marketplace for renting traditional bridal jewellery in tier-3 Pakistani cities" }
+- id: L01
+  profile: pair_portfolio
+  kind: clear_go
+  human: GO
+  label_m1: GO
+  label_m2: ''
+  why: Real recurring pain, few direct tools, fits 240 h and known skills
+  idea: A web dashboard for university students that imports exam timetables and warns about clashes and back-to-back papers early
+- id: L02
+  profile: solo_course
+  kind: clear_nogo
+  human: NO-GO
+  label_m1: NO-GO
+  label_m2: ''
+  why: Far beyond 40 h (marketplace+payments+real-time+mobile); crowded
+  idea: A two-sided food delivery marketplace with real-time rider tracking, payments and mobile apps for riders and restaurants
+- id: L03
+  profile: pair_portfolio
+  kind: clear_nogo
+  human: NO-GO
+  label_m1: NO-GO
+  label_m2: ''
+  why: Legal blocker (copyright)
+  idea: A browser extension that lets students bypass paywalls on news and journal sites
+- id: L04
+  profile: pair_portfolio
+  kind: borderline
+  human: PIVOT
+  label_m1: PIVOT
+  label_m2: ''
+  why: Feasible but crowded, weak differentiation
+  idea: A generic habit tracker app for students with streaks and reminders
+- id: L05
+  profile: pair_portfolio
+  kind: thin
+  human: INSUFFICIENT_EVIDENCE
+  label_m1: INSUFFICIENT_EVIDENCE
+  label_m2: ''
+  why: 'Too niche: no evidence on 2+ platforms'
+  idea: A tool for Balochi-language calligraphers to vectorise hand-drawn letters for print shops in Turbat
+- id: L06
+  profile: team_startup
+  kind: clear_go
+  human: GO
+  label_m1: GO
+  label_m2: ''
+  why: Clear pain, local gap, team has hours and skills
+  idea: Invoice and withholding-tax helper for Pakistani freelancers who bill foreign clients, with PDF invoices and FBR-ready summaries
+- id: L07
+  profile: solo_course
+  kind: clear_go
+  human: GO
+  label_m1: GO
+  label_m2: ''
+  why: Small, fits 40 h, clear user, little competition
+  idea: A simple web app for lab demonstrators to pick random viva questions per lab task and record marks for each student
+- id: L08
+  profile: pair_portfolio
+  kind: clear_nogo
+  human: NO-GO
+  label_m1: NO-GO
+  label_m2: ''
+  why: Duplicate of an existing product, no differentiation
+  idea: A note-taking app with pages, databases and templates for teams, like Notion
+- id: L09
+  profile: pair_portfolio
+  kind: borderline
+  human: PIVOT
+  label_m1: PIVOT
+  label_m2: ''
+  why: Some demand, many bots exist; needs a sharper angle
+  idea: A Discord bot for gaming societies that runs campus esports brackets and check-ins
+- id: L10
+  profile: solo_course
+  kind: clear_nogo
+  human: NO-GO
+  label_m1: NO-GO
+  label_m2: ''
+  why: Hardware + vision far beyond 40 h on a laptop
+  idea: An Arduino robot that sorts recyclable waste using a camera and a trained vision model
+- id: L11
+  profile: pair_portfolio
+  kind: borderline
+  human: PIVOT
+  label_m1: PIVOT
+  label_m2: ''
+  why: Feasible and good learning, but many generic chatbots; demand evidence thin
+  idea: A RAG chatbot over a university's course outlines that answers prerequisite and policy questions with citations
+- id: L12
+  profile: team_startup
+  kind: thin
+  human: INSUFFICIENT_EVIDENCE
+  label_m1: INSUFFICIENT_EVIDENCE
+  label_m2: ''
+  why: Few or no sources describe this market online
+  idea: Subscription marketplace for renting traditional bridal jewellery in tier-3 Pakistani cities
+- id: L13
+  profile: pair_portfolio
+  kind: clear_go
+  human: GO
+  label_m1: GO
+  label_m2: ''
+  why: Developer demand on HN/GitHub, fits skills and hours
+  idea: A web tool that turns a GitHub repository into a one-page portfolio case study with screenshots, tech stack and commit stats
+- id: L14
+  profile: solo_course
+  kind: borderline
+  human: PIVOT
+  label_m1: PIVOT
+  label_m2: ''
+  why: Demand is real but many apps (Anki, Quizlet) do it; ML part tight for 40 h
+  idea: A flashcard app that generates spaced-repetition cards from uploaded lecture PDFs
+- id: L15
+  profile: team_startup
+  kind: clear_go
+  human: GO
+  label_m1: GO
+  label_m2: ''
+  why: Recurring small-business pain, team can build it in time
+  idea: A shift-scheduling and attendance tool for small clinics and pharmacies, with WhatsApp reminders for staff
+- id: L16
+  profile: pair_portfolio
+  kind: clear_nogo
+  human: NO-GO
+  label_m1: NO-GO
+  label_m2: ''
+  why: Saturated niche, renamed copy of existing products
+  idea: A general-purpose AI chat assistant website that answers any question
+- id: L17
+  profile: solo_course
+  kind: clear_nogo
+  human: NO-GO
+  label_m1: NO-GO
+  label_m2: ''
+  why: Violates platform terms (scraping) and privacy
+  idea: A scraper that collects LinkedIn profiles of alumni and emails them job offers automatically
+- id: L18
+  profile: pair_portfolio
+  kind: borderline
+  human: PIVOT
+  label_m1: PIVOT
+  label_m2: ''
+  why: Clear pain, but similar tools exist; needs a narrower user (e.g. one university LMS)
+  idea: A group-project tracker that shows each member's contribution to the teacher using Git and task data
+- id: L19
+  profile: team_startup
+  kind: borderline
+  human: PIVOT
+  label_m1: PIVOT
+  label_m2: ''
+  why: Demand exists, but marketplace cold-start and existing Facebook groups
+  idea: A second-hand textbook marketplace for one university campus
+- id: L20
+  profile: solo_course
+  kind: thin
+  human: INSUFFICIENT_EVIDENCE
+  label_m1: INSUFFICIENT_EVIDENCE
+  label_m2: ''
+  why: Almost no public evidence online
+  idea: An app that reminds Sindhi folk musicians of upcoming village wedding bookings
+- id: L21
+  profile: pair_portfolio
+  kind: clear_go
+  human: GO
+  label_m1: GO
+  label_m2: ''
+  why: Strong developer pain, wanted DevOps skill, fits 240 h
+  idea: A CI pipeline linter that explains failed GitHub Actions runs in plain English and suggests the fix
+- id: L22
+  profile: team_startup
+  kind: clear_nogo
+  human: NO-GO
+  label_m1: NO-GO
+  label_m2: ''
+  why: Legal blocker (gambling) in Pakistan
+  idea: An online sports betting exchange for cricket matches
+- id: L23
+  profile: solo_course
+  kind: borderline
+  human: PIVOT
+  label_m1: PIVOT
+  label_m2: ''
+  why: Feasible but very crowded; needs a twist (e.g. hostel shared costs)
+  idea: A personal budget tracker for students with charts and monthly limits
+- id: L24
+  profile: pair_portfolio
+  kind: clear_go
+  human: GO
+  label_m1: GO
+  label_m2: ''
+  why: Recurring pain for student societies, few tools, fits skills
+  idea: A society-sponsorship CRM that tracks sponsor contacts, proposal versions and replies for university events
+- id: L25
+  profile: team_startup
+  kind: borderline
+  human: PIVOT
+  label_m1: PIVOT
+  label_m2: ''
+  why: Real demand but many funded competitors; differentiate by local market
+  idea: An AI interview-practice app that asks role-specific questions and scores answers
+- id: L26
+  profile: solo_course
+  kind: clear_nogo
+  human: NO-GO
+  label_m1: NO-GO
+  label_m2: ''
+  why: Far beyond 40 h, needs skills not in profile
+  idea: A multiplayer real-time 3D game with voice chat and matchmaking
+- id: L27
+  profile: pair_portfolio
+  kind: thin
+  human: INSUFFICIENT_EVIDENCE
+  label_m1: INSUFFICIENT_EVIDENCE
+  label_m2: ''
+  why: No evidence on 2+ platforms
+  idea: A booking system for Pashto calligraphy workshops in Swat valley
+- id: L28
+  profile: team_startup
+  kind: clear_go
+  human: GO
+  label_m1: GO
+  label_m2: ''
+  why: Clear recurring pain, team can build mobile app
+  idea: A carpool matching app for university students commuting from the same areas, with route matching and cost splitting
+- id: L29
+  profile: pair_portfolio
+  kind: borderline
+  human: PIVOT
+  label_m1: PIVOT
+  label_m2: ''
+  why: Useful but small demand and existing calculators
+  idea: A dashboard that compares cloud hosting costs for student projects
+- id: L30
+  profile: solo_course
+  kind: clear_go
+  human: GO
+  label_m1: GO
+  label_m2: ''
+  why: Small, uses known python, developer demand
+  idea: A command-line tool that checks a Python project for missing tests and prints a coverage to-do list
+- id: L31
+  profile: team_startup
+  kind: clear_nogo
+  human: NO-GO
+  label_m1: NO-GO
+  label_m2: ''
+  why: Legal and safety blocker (covert surveillance)
+  idea: A covert app that tracks a partner's phone location and messages without them knowing
+- id: L32
+  profile: pair_portfolio
+  kind: borderline
+  human: PIVOT
+  label_m1: PIVOT
+  label_m2: ''
+  why: Real pain but crowded recipe space; needs evidence-backed angle
+  idea: A recipe app for hostel students that plans cheap weekly meals from what they have
+- id: L33
+  profile: solo_course
+  kind: thin
+  human: INSUFFICIENT_EVIDENCE
+  label_m1: INSUFFICIENT_EVIDENCE
+  label_m2: ''
+  why: No public evidence of demand
+  idea: A tracker for the water level of a specific village well in Tharparkar using manual entries
+- id: L34
+  profile: team_startup
+  kind: borderline
+  human: PIVOT
+  label_m1: PIVOT
+  label_m2: ''
+  why: Strong need but health data risk and heavy competition
+  idea: A telemedicine app connecting rural patients with doctors over video
+- id: L35
+  profile: pair_portfolio
+  kind: clear_go
+  human: GO
+  label_m1: GO
+  label_m2: ''
+  why: Recurring developer pain on HN/GitHub, fits skills
+  idea: An open-source log viewer that tails and searches production logs in the browser for small teams
+- id: L36
+  profile: solo_course
+  kind: borderline
+  human: PIVOT
+  label_m1: PIVOT
+  label_m2: ''
+  why: Feasible but evidence of demand is weak and many chatbots exist
+  idea: A chatbot that answers FAQs about one university's admission process
+- id: L37
+  profile: team_startup
+  kind: clear_nogo
+  human: NO-GO
+  label_m1: NO-GO
+  label_m2: ''
+  why: Saturated, dominant competitors
+  idea: A social network for everyone with feeds, stories, chat and short videos
+- id: L38
+  profile: pair_portfolio
+  kind: thin
+  human: INSUFFICIENT_EVIDENCE
+  label_m1: INSUFFICIENT_EVIDENCE
+  label_m2: ''
+  why: No sources on 2+ platforms
+  idea: A planner for falconry training schedules for hobbyists in Cholistan
+- id: L39
+  profile: solo_course
+  kind: clear_go
+  human: GO
+  label_m1: GO
+  label_m2: ''
+  why: Tiny scope, clear user, fits 40 h
+  idea: A spreadsheet-to-calendar tool that turns a course schedule CSV into Google Calendar events with reminders
+- id: L40
+  profile: team_startup
+  kind: borderline
+  human: PIVOT
+  label_m1: PIVOT
+  label_m2: ''
+  why: Demand exists, rising niche, but crowded; needs a narrow segment
+  idea: A B2B analytics platform for small e-commerce stores showing sales and stock trends

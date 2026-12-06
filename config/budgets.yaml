@@ -13,7 +13,7 @@ discover:
 deep_search:
   pages: 20
   est_cost_per_page_usd: 0.002   # embeddings + extra scoring per page
-retries: 2
-timeout_s: 120
+retries: 0
+timeout_s: 900
 max_debate_rounds: 3
 max_clarifying_questions: 2

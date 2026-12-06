@@ -22,13 +22,13 @@ class ScoreAllIn(BaseModel):
 @app.post("/score-all")
 def score_all(b: ScoreAllIn):
     def search(q: str, filters: dict) -> list[dict]:
-        r = httpx.post(f"{SERVICE_URLS['kb']}/search", timeout=30,
+        r = httpx.post(f"{SERVICE_URLS['kb']}/search", timeout=150,
                        json={"query": q, "k": 8, "run_id": b.run_id, **filters})
         r.raise_for_status()
         return r.json()["results"]
 
     def score(dim, idea, evidence, profile, features):
-        r = httpx.post(f"{SERVICE_URLS['scorer']}/score", timeout=120, json={
+        r = httpx.post(f"{SERVICE_URLS['scorer']}/score", timeout=300, json={
             "run_id": b.run_id, "dimension": dim, "idea": idea, "evidence": evidence,
             "profile": profile, "features": features})
         r.raise_for_status()

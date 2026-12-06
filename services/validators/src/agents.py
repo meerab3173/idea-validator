@@ -26,6 +26,7 @@ def competition_agent(idea, profile, search: Search, score: Score):
     ev = search(idea, {"source": ["github", "yc", "producthunt"]}) + search(f"{idea} alternative", {})
     ev = list({e["evidence_id"]: e for e in ev}.values())
     f = competition_features(idea, ev)
+    ev = ev + computed_evidence("competition", f)
     return {"scores": [score("competition", idea, ev, profile, f),
                        score("differentiation", idea, ev, profile, f)], "evidence": ev, "features": f}
 
@@ -42,11 +43,12 @@ def feasibility_agent(idea, profile, search: Search, score: Score):
 def risk_agent(idea, profile, search: Search, score: Score):
     ev = search(f"{idea} privacy legal terms ban", {})
     f = risk_features(idea)
+    ev = ev + computed_evidence("risk", f)
     return {"scores": [score("risk", idea, ev, profile, f)], "evidence": ev, "features": f}
 
 
 def run_all(idea: str, profile: dict, search: Search, score: Score, niche_slope: float = 0.0,
-            timeout: float = 120) -> dict:
+            timeout: float = 600) -> dict:
     """Run the four agents in parallel; a failed agent leaves its dimensions
     missing, so M11 returns INSUFFICIENT_EVIDENCE for them instead of guessing."""
     jobs = {
@@ -100,3 +102,12 @@ def student_evidence(profile: dict, f: dict, lf: dict) -> list[dict]:
                    f"(overlap {f['skill_overlap']}); new skills {lf['new_skills']}; "
                    f"compute need {f['compute_need']}")},
     ]
+
+
+def computed_evidence(kind: str, f: dict) -> list[dict]:
+    """The deterministic feature checks as one citable item, so the risk and
+    differentiation scorers can cite them (e.g. 'no blockers found'). Like
+    student_evidence it has source 'computed', so the evidence gate ignores it."""
+    facts = "; ".join(f"{k} {v}" for k, v in f.items())
+    return [{"evidence_id": f"computed_{kind}#c0", "card_id": f"computed_{kind}", "source": "computed",
+             "url": "", "quote": f"Computed {kind} checks (deterministic, not a web source): {facts}"}]

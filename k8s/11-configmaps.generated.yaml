@@ -20,8 +20,8 @@ metadata:
   namespace: idea-validator
 data:
   budgets.yaml: "# Per-run budgets (M13), enforced in the orchestrator (M3) and tool layer (M5).\nversion: b1\nvalidate:\n  max_cost_usd: 0.05\n  max_tokens: 40000\n  max_pages: 30\n  max_steps: 60\ndiscover:\n\
-    \  max_cost_usd: 0.25\n  max_tokens: 200000\n  max_pages: 80\n  max_steps: 300\ndeep_search:\n  pages: 20\n  est_cost_per_page_usd: 0.002   # embeddings + extra scoring per page\nretries: 2\ntimeout_s:\
-    \ 120\nmax_debate_rounds: 3\nmax_clarifying_questions: 2\n"
+    \  max_cost_usd: 0.25\n  max_tokens: 200000\n  max_pages: 80\n  max_steps: 300\ndeep_search:\n  pages: 20\n  est_cost_per_page_usd: 0.002   # embeddings + extra scoring per page\nretries: 0\ntimeout_s:\
+    \ 900\nmax_debate_rounds: 3\nmax_clarifying_questions: 2\n"
 ---
 apiVersion: v1
 kind: ConfigMap
