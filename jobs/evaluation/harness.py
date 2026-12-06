@@ -26,7 +26,7 @@ BUDGET_USD = float(os.environ.get("BUDGET_USD", "0.10"))  # validate budget + on
 
 
 def login(c: httpx.Client, user: str) -> str:
-    creds = {"email": f"{user}@eval.local", "password": os.environ.get("EVAL_PASSWORD", "eval-password-123")}
+    creds = {"email": f"{user}@example.com", "password": os.environ.get("EVAL_PASSWORD", "eval-password-123")}
     r = c.post(f"{GW}/auth/login", json=creds)
     if r.status_code != 200:
         r = c.post(f"{GW}/auth/register", json=creds)
@@ -53,7 +53,10 @@ def main() -> int:
     beh = yaml.safe_load((ROOT / "eval/behaviour/poisoned.yaml").read_text())
     c = httpx.Client(timeout=120)
     rows, pairs, behaviour = [], [], {"evidence_cited": 0, "budget_kept": 0, "tools_used": 0, "runs": 0}
+    only = {x for x in os.environ.get("EVAL_IDS", "").split(",") if x}
     for item in data["ideas"]:
+        if only and item["id"] not in only:
+            continue
         prof = data["profiles"][item["profile"]]
         token = login(c, prof["user_id"])
         h = {"Authorization": f"Bearer {token}"}

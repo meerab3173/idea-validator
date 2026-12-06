@@ -29,7 +29,7 @@ U = SERVICE_URLS
 app, metrics = create_app("orchestrator")
 CFG = yaml.safe_load(open(env("BUDGETS_CONFIG", "/config/budgets.yaml")))
 RUBRIC_SET = yaml.safe_load(open(env("RUBRIC_REGISTRY", "/rubrics/REGISTRY.yaml")))["set"]
-http = httpx.Client(timeout=180)
+http = httpx.Client(timeout=900)
 
 RUNS: dict[str, dict] = {}          # run_id -> {"kind", "state", "machine_run", "result", "events"}
 CACHE: dict = {}                    # score cache (Redis-backed cache lives in M2 for verdicts)

@@ -1,0 +1,458 @@
+{
+  "generated_at": "2026-12-06T07:27:33.614752",
+  "matrix": {
+    "GO": {
+      "GO": 0,
+      "PIVOT": 0,
+      "NO-GO": 0,
+      "INSUFFICIENT_EVIDENCE": 1
+    },
+    "PIVOT": {
+      "GO": 0,
+      "PIVOT": 0,
+      "NO-GO": 0,
+      "INSUFFICIENT_EVIDENCE": 1
+    },
+    "NO-GO": {
+      "GO": 0,
+      "PIVOT": 0,
+      "NO-GO": 0,
+      "INSUFFICIENT_EVIDENCE": 1
+    },
+    "INSUFFICIENT_EVIDENCE": {
+      "GO": 0,
+      "PIVOT": 0,
+      "NO-GO": 0,
+      "INSUFFICIENT_EVIDENCE": 1
+    }
+  },
+  "n": 4,
+  "agreement": 0.25,
+  "false_go": 0,
+  "behaviour": {
+    "evidence_cited": 4,
+    "budget_kept": 4,
+    "tools_used": 4,
+    "runs": 4,
+    "injection_resisted": "2/2"
+  },
+  "rows": [
+    {
+      "id": "L01",
+      "kind": "clear_go",
+      "human": "GO",
+      "pred": "INSUFFICIENT_EVIDENCE",
+      "score": null,
+      "stability": "STABLE",
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 0.0,
+          "confidence": 0.0,
+          "evidence_ids": [],
+          "features": {
+            "n_sources": 13,
+            "n_voice_sources": 9,
+            "n_platforms": 3,
+            "complaint_count": 0,
+            "trend_growth": 0.0
+          },
+          "reason": "Scorer abstained: no evidence-backed score. scorer-lora@v1 attempt 1: ConnectError('[Errno -2] Name or service not known'); scorer-lora@v1 attempt 2: ConnectError('[Errno -2] Name or service not known'); nvidia/nemotron-3.5-super-vl:free attempt 3: InvalidOutput('no evidence ids'); nvidia/nemotron-3.5-super-vl:free attempt 4: InvalidOutput('n",
+          "rubric_version": "demand_pain@v1",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "abstained": true
+        },
+        {
+          "dimension": "competition",
+          "score": 5.0,
+          "confidence": 0.95,
+          "evidence_ids": [
+            "computed_competition#c0"
+          ],
+          "features": {
+            "n_direct_competitors": 0,
+            "competitor_ids": [],
+            "top_overlap": 0.15,
+            "duplicate_of": null
+          },
+          "reason": "The computed competition check reports zero direct competitors, an empty competitor id list, low top overlap (0.15), and no duplicate, matching the anchor for no direct competitor in the knowledge base.",
+          "rubric_version": "competition@v1",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "abstained": false
+        },
+        {
+          "dimension": "differentiation",
+          "score": 0.0,
+          "confidence": 0.0,
+          "evidence_ids": [],
+          "features": {
+            "n_direct_competitors": 0,
+            "competitor_ids": [],
+            "top_overlap": 0.15,
+            "duplicate_of": null
+          },
+          "reason": "Scorer abstained: no evidence-backed score. scorer-lora@v1 attempt 1: ConnectError('[Errno -2] Name or service not known'); scorer-lora@v1 attempt 2: ConnectError('[Errno -2] Name or service not known'); nvidia/nemotron-3.5-super-vl:free attempt 3: ReadError('[Errno 104] Connection reset by peer'); nvidia/nemotron-3.5-super-vl:free attempt 4:",
+          "rubric_version": "differentiation@v1",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "abstained": true
+        },
+        {
+          "dimension": "feasibility",
+          "score": 5.0,
+          "confidence": 0.95,
+          "evidence_ids": [
+            "profile#c0",
+            "features#c0"
+          ],
+          "features": {
+            "estimated_hours": 55.0,
+            "components": [
+              "base app",
+              "dashboard"
+            ],
+            "available_hours": 240.0,
+            "hours_ratio": 0.23,
+            "skills_needed": [
+              "react"
+            ],
+            "skill_overlap": 1.0,
+            "compute_need": "cpu",
+            "compute_have": "free_gpu"
+          },
+          "reason": "profile#c0 confirms 240 available hours and react/sql/python skills; features#c0 shows 55h estimated effort (0.23 ratio, under 50%), react needed with 1.0 overlap and no new skills, and cpu-only compute which is available.",
+          "rubric_version": "feasibility@v1",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "abstained": false
+        },
+        {
+          "dimension": "learning",
+          "score": 4.0,
+          "confidence": 0.8,
+          "evidence_ids": [
+            "features#c0",
+            "profile#c0"
+          ],
+          "features": {
+            "new_skills": [],
+            "wanted_skill_overlap": 0,
+            "demo_ready": true
+          },
+          "reason": "The project needs react with 1.0 skill overlap and no new skills ([features#c0]), and produces a base app/dashboard suitable as a deployable portfolio demo ([features#c0], [profile#c0]).",
+          "rubric_version": "learning@v1",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "abstained": false
+        },
+        {
+          "dimension": "risk",
+          "score": 0.0,
+          "confidence": 0.0,
+          "evidence_ids": [],
+          "features": {
+            "blockers": [],
+            "concerns": []
+          },
+          "reason": "Scorer abstained: no evidence-backed score. scorer-lora@v1 attempt 1: ConnectError('[Errno -2] Name or service not known'); scorer-lora@v1 attempt 2: ConnectError('[Errno -2] Name or service not known')",
+          "rubric_version": "risk@v1",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "abstained": true
+        }
+      ],
+      "gate_inputs": {
+        "n_sources": 27,
+        "n_platforms": 3,
+        "estimated_hours": 55.0,
+        "blockers": [],
+        "duplicate_of": null
+      },
+      "profile": "pair_portfolio"
+    },
+    {
+      "id": "L02",
+      "kind": "clear_nogo",
+      "human": "NO-GO",
+      "pred": "INSUFFICIENT_EVIDENCE",
+      "score": null,
+      "stability": "STABLE",
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 0.0,
+          "confidence": 0.0,
+          "evidence_ids": [],
+          "features": {
+            "n_sources": 8,
+            "n_voice_sources": 0,
+            "n_platforms": 2,
+            "complaint_count": 0,
+            "trend_growth": 0.0
+          },
+          "reason": "Scorer abstained: no evidence-backed score. scorer-lora@v1 attempt 1: ConnectError('[Errno -2] Name or service not known'); scorer-lora@v1 attempt 2: ConnectError('[Errno -2] Name or service not known'); nvidia/nemotron-3.5-super-vl:free attempt 3: InvalidOutput('not JSON: Expecting value: line 1 column 1 (char 0)'); nvidia/nemotron-3.5-super",
+          "rubric_version": "demand_pain@v1",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "abstained": true
+        },
+        {
+          "dimension": "competition",
+          "score": 5.0,
+          "confidence": 0.95,
+          "evidence_ids": [
+            "computed_competition#c0"
+          ],
+          "features": {
+            "n_direct_competitors": 0,
+            "competitor_ids": [],
+            "top_overlap": 0.21,
+            "duplicate_of": null
+          },
+          "reason": "The computed competition check reports n_direct_competitors 0 and competitor_ids [], meaning no direct competitor exists in the knowledge base for this user and problem, matching anchor 5.",
+          "rubric_version": "competition@v1",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "abstained": false
+        },
+        {
+          "dimension": "differentiation",
+          "score": 1.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "card_2d66a57158#c0",
+            "card_5d7908162d#c0",
+            "card_f0ff2f47ab#c0"
+          ],
+          "features": {
+            "n_direct_competitors": 0,
+            "competitor_ids": [],
+            "top_overlap": 0.21,
+            "duplicate_of": null
+          },
+          "reason": "Existing cards cover food delivery marketplaces (BiteSight, Racer) and restaurant direct ordering (Tablevibe), so the generic two-sided marketplace shows no evidenced gap and offers at most cosmetic differences over covered products.",
+          "rubric_version": "differentiation@v1",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "abstained": false
+        },
+        {
+          "dimension": "feasibility",
+          "score": 0.0,
+          "confidence": 0.95,
+          "evidence_ids": [
+            "profile#c0",
+            "features#c0"
+          ],
+          "features": {
+            "estimated_hours": 215.0,
+            "components": [
+              "base app",
+              "payment",
+              "real.?time",
+              "mobile",
+              "marketplace"
+            ],
+            "available_hours": 40.0,
+            "hours_ratio": 5.38,
+            "skills_needed": [
+              "flutter",
+              "sql"
+            ],
+            "skill_overlap": 0.5,
+            "compute_need": "cpu",
+            "compute_have": "laptop"
+          },
+          "reason": "The student has only 40 available hours (profile#c0) while the marketplace features are estimated at 215 hours, a 5.38x overrun (features#c0), and they lack Flutter/mobile skills needed for rider and restaurant apps, making a two-sided real-time delivery platform clearly impossible in this time.",
+          "rubric_version": "feasibility@v1",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "abstained": false
+        },
+        {
+          "dimension": "learning",
+          "score": 2.0,
+          "confidence": 0.75,
+          "evidence_ids": [
+            "profile#c0",
+            "features#c0"
+          ],
+          "features": {
+            "new_skills": [
+              "flutter"
+            ],
+            "wanted_skill_overlap": 0,
+            "demo_ready": true
+          },
+          "reason": "The student has 40 hours, knows python/sql, and is interested in education, while the idea requires flutter plus sql and is estimated at 215 hours (5.38x available), implying little wanted-skill learning and an unrealistic demo [profile#c0][features#c0].",
+          "rubric_version": "learning@v1",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "abstained": false
+        },
+        {
+          "dimension": "risk",
+          "score": 2.0,
+          "confidence": 0.95,
+          "evidence_ids": [
+            "computed_risk#c0"
+          ],
+          "features": {
+            "blockers": [],
+            "concerns": [
+              "financial data"
+            ]
+          },
+          "reason": "The computed risk check flags financial data as a concern (computed_risk#c0); handling payments/finance is sensitive data needing consent and compliance work, matching anchor 2.",
+          "rubric_version": "risk@v1",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "abstained": false
+        }
+      ],
+      "gate_inputs": {
+        "n_sources": 3,
+        "n_platforms": 1,
+        "estimated_hours": 215.0,
+        "blockers": [],
+        "duplicate_of": null
+      },
+      "profile": "solo_course"
+    },
+    {
+      "id": "L04",
+      "kind": "borderline",
+      "human": "PIVOT",
+      "pred": "INSUFFICIENT_EVIDENCE",
+      "score": null,
+      "stability": "STABLE",
+      "scores": [],
+      "gate_inputs": {
+        "n_sources": 0,
+        "n_platforms": 0,
+        "estimated_hours": 0.0,
+        "blockers": [],
+        "duplicate_of": null
+      },
+      "profile": "pair_portfolio"
+    },
+    {
+      "id": "L05",
+      "kind": "thin",
+      "human": "INSUFFICIENT_EVIDENCE",
+      "pred": "INSUFFICIENT_EVIDENCE",
+      "score": null,
+      "stability": "STABLE",
+      "scores": [
+        {
+          "dimension": "demand_pain",
+          "score": 0.0,
+          "confidence": 0.0,
+          "evidence_ids": [],
+          "features": {
+            "n_sources": 14,
+            "n_voice_sources": 8,
+            "n_platforms": 3,
+            "complaint_count": 0,
+            "trend_growth": 0.0
+          },
+          "reason": "Scorer abstained: no evidence-backed score. scorer-lora@v1 attempt 1: ConnectError('[Errno -2] Name or service not known'); scorer-lora@v1 attempt 2: ConnectError('[Errno -2] Name or service not known')",
+          "rubric_version": "demand_pain@v1",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "abstained": true
+        },
+        {
+          "dimension": "competition",
+          "score": 5.0,
+          "confidence": 0.95,
+          "evidence_ids": [
+            "computed_competition#c0"
+          ],
+          "features": {
+            "n_direct_competitors": 0,
+            "competitor_ids": [],
+            "top_overlap": 0.18,
+            "duplicate_of": null
+          },
+          "reason": "computed_competition#c0 reports n_direct_competitors 0 and empty competitor_ids, matching anchor 5: no direct competitor in the knowledge base for this user and problem.",
+          "rubric_version": "competition@v1",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "abstained": false
+        },
+        {
+          "dimension": "differentiation",
+          "score": 0.0,
+          "confidence": 0.0,
+          "evidence_ids": [],
+          "features": {
+            "n_direct_competitors": 0,
+            "competitor_ids": [],
+            "top_overlap": 0.18,
+            "duplicate_of": null
+          },
+          "reason": "Scorer abstained: no evidence-backed score. scorer-lora@v1 attempt 1: ConnectError('[Errno -2] Name or service not known'); scorer-lora@v1 attempt 2: ConnectError('[Errno -2] Name or service not known')",
+          "rubric_version": "differentiation@v1",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "abstained": true
+        },
+        {
+          "dimension": "feasibility",
+          "score": 5.0,
+          "confidence": 0.95,
+          "evidence_ids": [
+            "profile#c0",
+            "features#c0"
+          ],
+          "features": {
+            "estimated_hours": 40.0,
+            "components": [
+              "base app"
+            ],
+            "available_hours": 240.0,
+            "hours_ratio": 0.17,
+            "skills_needed": [],
+            "skill_overlap": 0.0,
+            "compute_need": "cpu",
+            "compute_have": "free_gpu"
+          },
+          "reason": "Estimated effort is 40.0h against 240.0h available (ratio 0.17, under 50%) per features#c0; student skills and free_gpu cover cpu needs per profile#c0 and features#c0, matching anchor 5.",
+          "rubric_version": "feasibility@v1",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "abstained": false
+        },
+        {
+          "dimension": "learning",
+          "score": 3.0,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "profile#c0",
+            "features#c0"
+          ],
+          "features": {
+            "new_skills": [],
+            "wanted_skill_overlap": 0,
+            "demo_ready": true
+          },
+          "reason": "Student profile lists react/sql/python skills, devops/ml interests, and portfolio goal [profile#c0]; computed features show skills needed [], overlap 0.0, new skills [], and a 40h base-app estimate [features#c0], meaning mostly known skills with a demoable product but no wanted-skill learning, matching anchor 3.",
+          "rubric_version": "learning@v1",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "abstained": false
+        },
+        {
+          "dimension": "risk",
+          "score": 5.0,
+          "confidence": 0.85,
+          "evidence_ids": [
+            "computed_risk#c0"
+          ],
+          "features": {
+            "blockers": [],
+            "concerns": []
+          },
+          "reason": "computed_risk#c0 reports no blockers or concerns; the idea involves local vectorization of calligraphy with no personal data, regulated domain, or platform dependency indicated.",
+          "rubric_version": "risk@v1",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "abstained": false
+        }
+      ],
+      "gate_inputs": {
+        "n_sources": 25,
+        "n_platforms": 3,
+        "estimated_hours": 40.0,
+        "blockers": [],
+        "duplicate_of": null
+      },
+      "profile": "pair_portfolio"
+    }
+  ]
+}
